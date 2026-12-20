@@ -1,0 +1,14 @@
+{
+  "python.analysis.extraPaths": ["${workspaceFolder}/backend"],
+  "python.testing.pytestEnabled": true,
+  "python.testing.unittestEnabled": false,
+  "python.testing.cwd": "${workspaceFolder}/backend",
+  "python.testing.pytestArgs": ["tests"],
+  "[python]": { "editor.defaultFormatter": "charliermarsh.ruff", "editor.rulers": [150] },
+  "ruff.configuration": "${workspaceFolder}/backend/pyproject.toml",
+  "eslint.workingDirectories": ["frontend"],
+  "typescript.tsdk": "frontend/node_modules/typescript/lib",
+  "files.exclude": { "**/__pycache__": true, "**/.pytest_cache": true, "**/.mypy_cache": true, "**/.ruff_cache": true },
+  "search.exclude": { "**/node_modules": true, "**/dist": true, "**/.venv": true },
+  "files.eol": "\n"
+}

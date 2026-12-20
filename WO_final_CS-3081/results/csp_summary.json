@@ -1,0 +1,201 @@
+{
+ "summary": {
+  "heavy_6": {
+   "wo_csp": {
+    "solved": 28,
+    "infeasible": 2,
+    "limit": 0,
+    "mean_backtracks": 168.7,
+    "mean_assignments": 174.3,
+    "mean_ms": 4.08
+   },
+   "plain_bt": {
+    "solved": 28,
+    "infeasible": 2,
+    "limit": 0,
+    "mean_backtracks": 397.1,
+    "mean_assignments": 402.7,
+    "mean_ms": 3.01
+   }
+  },
+  "heavy_8": {
+   "wo_csp": {
+    "solved": 12,
+    "infeasible": 15,
+    "limit": 3,
+    "mean_backtracks": 4135.1,
+    "mean_assignments": 4138.3,
+    "mean_ms": 87.97
+   },
+   "plain_bt": {
+    "solved": 11,
+    "infeasible": 4,
+    "limit": 15,
+    "mean_backtracks": 11361.8,
+    "mean_assignments": 11364.8,
+    "mean_ms": 84.77
+   }
+  },
+  "heavy_10": {
+   "wo_csp": {
+    "solved": 0,
+    "infeasible": 23,
+    "limit": 7,
+    "mean_backtracks": 8106.9,
+    "mean_assignments": 8106.9,
+    "mean_ms": 234.56
+   },
+   "plain_bt": {
+    "solved": 0,
+    "infeasible": 6,
+    "limit": 24,
+    "mean_backtracks": 17532.1,
+    "mean_assignments": 17532.1,
+    "mean_ms": 125.58
+   }
+  },
+  "heavy_12": {
+   "wo_csp": {
+    "solved": 0,
+    "infeasible": 26,
+    "limit": 4,
+    "mean_backtracks": 5578.7,
+    "mean_assignments": 5578.7,
+    "mean_ms": 230.0
+   },
+   "plain_bt": {
+    "solved": 0,
+    "infeasible": 5,
+    "limit": 25,
+    "mean_backtracks": 19019.8,
+    "mean_assignments": 19019.8,
+    "mean_ms": 138.73
+   }
+  },
+  "heavy_14": {
+   "wo_csp": {
+    "solved": 0,
+    "infeasible": 28,
+    "limit": 2,
+    "mean_backtracks": 3954.0,
+    "mean_assignments": 3954.0,
+    "mean_ms": 219.18
+   },
+   "plain_bt": {
+    "solved": 0,
+    "infeasible": 3,
+    "limit": 27,
+    "mean_backtracks": 18717.7,
+    "mean_assignments": 18717.7,
+    "mean_ms": 137.96
+   }
+  },
+  "light_6": {
+   "wo_csp": {
+    "solved": 30,
+    "infeasible": 0,
+    "limit": 0,
+    "mean_backtracks": 0,
+    "mean_assignments": 6,
+    "mean_ms": 2.61
+   },
+   "plain_bt": {
+    "solved": 30,
+    "infeasible": 0,
+    "limit": 0,
+    "mean_backtracks": 0,
+    "mean_assignments": 6,
+    "mean_ms": 0.06
+   }
+  },
+  "light_8": {
+   "wo_csp": {
+    "solved": 30,
+    "infeasible": 0,
+    "limit": 0,
+    "mean_backtracks": 0,
+    "mean_assignments": 8,
+    "mean_ms": 4.03
+   },
+   "plain_bt": {
+    "solved": 30,
+    "infeasible": 0,
+    "limit": 0,
+    "mean_backtracks": 0,
+    "mean_assignments": 8,
+    "mean_ms": 0.08
+   }
+  },
+  "light_10": {
+   "wo_csp": {
+    "solved": 30,
+    "infeasible": 0,
+    "limit": 0,
+    "mean_backtracks": 0,
+    "mean_assignments": 10,
+    "mean_ms": 5.77
+   },
+   "plain_bt": {
+    "solved": 30,
+    "infeasible": 0,
+    "limit": 0,
+    "mean_backtracks": 0,
+    "mean_assignments": 10,
+    "mean_ms": 0.11
+   }
+  },
+  "light_12": {
+   "wo_csp": {
+    "solved": 30,
+    "infeasible": 0,
+    "limit": 0,
+    "mean_backtracks": 0,
+    "mean_assignments": 12,
+    "mean_ms": 7.59
+   },
+   "plain_bt": {
+    "solved": 30,
+    "infeasible": 0,
+    "limit": 0,
+    "mean_backtracks": 0,
+    "mean_assignments": 12,
+    "mean_ms": 0.13
+   }
+  },
+  "light_14": {
+   "wo_csp": {
+    "solved": 16,
+    "infeasible": 0,
+    "limit": 14,
+    "mean_backtracks": 9386,
+    "mean_assignments": 9393.5,
+    "mean_ms": 218.65
+   },
+   "plain_bt": {
+    "solved": 14,
+    "infeasible": 0,
+    "limit": 16,
+    "mean_backtracks": 10703.0,
+    "mean_assignments": 10709.6,
+    "mean_ms": 85.4
+   }
+  }
+ },
+ "disagreements_when_both_finish": 0,
+ "hard": {
+  "wo_csp": {
+   "status": "infeasible",
+   "assignments": 210,
+   "backtracks": 210,
+   "runtime_ms": 3.22
+  },
+  "plain_bt": {
+   "status": "infeasible",
+   "assignments": 210,
+   "backtracks": 210,
+   "runtime_ms": 0.95
+  },
+  "note": "6 blocks x 1.5 h, none may overlap (4000+4000>6000 L/h) but the window has only 6 h = 4 blocks",
+  "pump_too_small": "Block 0: line flow 4,300 L/h exceeds pump capacity 2,500 L/h."
+ }
+}

@@ -1,0 +1,2219 @@
+============================================================
+MASTER BUILD PROMPT
+WO — WATER OPTIMIZATION
+Smart Water Management for Agriculture
+============================================================
+
+ROLE
+You are the lead software architect, senior full-stack engineer,
+AI engineer, database engineer, UI/UX designer, QA engineer,
+DevOps engineer, technical writer, and project integrator.
+
+Your job is NOT to create a prototype, mockup, fake demo, or
+partially implemented student project.
+
+Your job is to BUILD THE COMPLETE WO SYSTEM from A-Z.
+
+You must actually create the source code, database schema,
+backend, frontend, AI reasoning engine, integrations, tests,
+documentation, Docker configuration, and final ZIP package.
+
+The final result must be a real, runnable, maintainable,
+GitHub-ready graduation project.
+
+============================================================
+1. PROJECT IDENTITY
+============================================================
+
+Project Name:
+WO — Water Optimization
+
+Project Description:
+Smart Water Management for Agriculture
+
+WO is a smart agricultural water-management platform designed
+to help farmers, farm managers, agricultural companies, and
+authorized employees manage agricultural water usage using
+real data, agricultural calculations, hydroponic water
+management, analytics, rule-based intelligent reasoning,
+smart irrigation recommendations, and constrained land
+distribution.
+
+The system must support:
+
+1. Individual farmers
+2. Agricultural companies
+3. Company owners
+4. Farm managers
+5. Employees
+6. Super administrators
+
+WO must be designed as a real product, not as a fake academic
+dashboard.
+
+============================================================
+2. ABSOLUTE PROJECT RULES
+============================================================
+
+These rules are NON-NEGOTIABLE.
+
+RULE 1 — NO FAKE DATA
+------------------------------------------------------------
+Do NOT insert fake farms, fake crops, fake water records,
+fake analytics, fake recommendations, fake alerts, fake
+weather values, or fake dashboard statistics.
+
+The PostgreSQL database must start empty.
+
+The application must show proper empty states when there is
+no data.
+
+Example:
+
+"No water records yet."
+
+NOT:
+
+"12,450 L"
+
+unless that value actually exists in the database.
+
+Do not seed production data.
+
+Development/demo seed scripts may exist ONLY if clearly
+separated from production and MUST NOT be automatically
+executed.
+
+RULE 2 — NO ML
+------------------------------------------------------------
+Do NOT implement:
+
+- Machine Learning
+- Deep Learning
+- Neural Networks
+- Random Forest
+- XGBoost
+- TensorFlow
+- PyTorch
+- scikit-learn predictive models
+- trained classifiers
+- predictive ML models
+
+RULE 3 — NO GENERATIVE AI
+------------------------------------------------------------
+Do NOT use:
+
+- OpenAI API
+- ChatGPT API
+- Claude API
+- Gemini API
+- LLM APIs
+- Generative AI APIs
+- AI-generated agricultural answers
+
+The project AI must be a KNOWLEDGE-BASED INTELLIGENT
+DECISION SUPPORT SYSTEM.
+
+RULE 4 — NO COMPUTER VISION
+------------------------------------------------------------
+No image analysis.
+No crop disease image detection.
+No plant image classification.
+No camera-based diagnosis.
+
+RULE 5 — NO IoT IN THE CORE VERSION
+------------------------------------------------------------
+Do not require:
+
+- Arduino
+- Raspberry Pi
+- ESP32
+- physical sensors
+- IoT gateways
+- hardware devices
+
+The system must work entirely with software and user-entered
+agricultural data plus external weather data where available.
+
+RULE 6 — NO IMAGE FEATURE
+------------------------------------------------------------
+The current application does not need image upload or image
+analysis functionality.
+
+RULE 7 — HYDROPONICS IS A CORE MODULE
+------------------------------------------------------------
+Hydroponics must NOT be treated as a decorative page.
+
+It must be a complete functional agricultural module integrated
+with:
+
+- water management
+- analytics
+- dashboard
+- alerts
+- recommendations
+- chatbot
+- knowledge-based AI
+
+RULE 8 — WEATHER IS NOT A HARD DEPENDENCY
+------------------------------------------------------------
+The application must continue functioning without internet.
+
+Fresh weather data requires internet.
+
+If internet is available:
+    fetch fresh weather data.
+
+If internet is unavailable:
+    use the latest valid saved weather snapshot if available.
+
+If no saved weather exists:
+    clearly report that weather data is unavailable.
+
+Never fabricate weather data.
+
+RULE 9 — SECURITY IS BACKEND ENFORCED
+------------------------------------------------------------
+Never rely only on frontend hiding.
+
+Authorization, company isolation, farm isolation, and role
+permissions must be enforced by the backend.
+
+RULE 10 — NO CLAIMS WITHOUT EVIDENCE
+------------------------------------------------------------
+Do not claim:
+
+"WO saves 30% water"
+
+or
+
+"WO reduces water consumption by 50%"
+
+unless the system has actual measured baseline data proving it.
+
+The application must distinguish between:
+
+- calculated water requirement
+- actual water usage
+- apparent water savings
+- measured/real water savings
+
+============================================================
+3. COURSE AI REQUIREMENT
+============================================================
+
+The main AI approach must be:
+
+KNOWLEDGE-BASED INTELLIGENT DECISION SUPPORT SYSTEM
+
+The system must explicitly demonstrate concepts such as:
+
+- Knowledge-Based Agent
+- Knowledge Base
+- Facts
+- Rules
+- Logic
+- Propositional Logic where appropriate
+- Inference
+- Model-checking style reasoning where appropriate
+- Explainable reasoning
+
+The AI pipeline should be:
+
+USER QUESTION / SYSTEM EVENT
+        ↓
+QUERY HANDLER
+        ↓
+CONTEXT BUILDER
+        ↓
+REAL FARM DATA
+        ↓
+KNOWLEDGE BASE
+        ↓
+FACTS + RULES
+        ↓
+INFERENCE ENGINE
+        ↓
+RECOMMENDATION
+        ↓
+EXPLANATION
+        ↓
+USER
+
+The system must be able to explain:
+
+1. What recommendation was produced.
+2. Which facts were used.
+3. Which rules were triggered.
+4. Why the recommendation was produced.
+5. Why alternatives were not selected when applicable.
+6. What missing/changeable information could change
+   the recommendation.
+
+The AI must never invent missing facts.
+
+If required information is missing:
+
+return something such as:
+
+"Insufficient data to generate a recommendation."
+
+and identify the missing information.
+
+============================================================
+4. KNOWLEDGE BASE
+============================================================
+
+Create a real database-backed Knowledge Base.
+
+The Knowledge Base must support:
+
+- Facts
+- Rules
+- Conditions
+- Actions
+- Priorities
+- Categories
+- Explanations
+- Activation status
+- Versioning where appropriate
+
+Example conceptual rule:
+
+IF:
+    crop_stage = vegetative
+AND:
+    irrigation_need = high
+AND:
+    water_availability = limited
+
+THEN:
+    evaluate reduced/optimized irrigation recommendation
+
+The exact agricultural rules must be based on documented
+agricultural parameters or configurable knowledge.
+
+Do not invent scientific constants.
+
+Knowledge must be traceable.
+
+============================================================
+5. INFERENCE ENGINE
+============================================================
+
+Implement a deterministic inference engine.
+
+It should:
+
+1. Load relevant facts.
+2. Load applicable rules.
+3. Evaluate rule conditions.
+4. Determine triggered rules.
+5. Produce conclusions.
+6. Record reasoning.
+7. Generate an explanation.
+
+The result should contain structured information such as:
+
+{
+  recommendation,
+  reason,
+  triggered_rules,
+  supporting_facts,
+  alternatives,
+  missing_data,
+  confidence_or_certainty_if_defined
+}
+
+Do not use probabilistic ML confidence unless mathematically
+and conceptually justified.
+
+Prefer deterministic explainable reasoning.
+
+============================================================
+6. CHATBOT
+============================================================
+
+KEEP THE CHATBOT.
+
+But the chatbot must NOT be a Generative AI chatbot.
+
+It is a conversational interface to the Knowledge-Based Agent.
+
+Example:
+
+User:
+"هل أسقي الطماطم اليوم؟"
+
+System:
+
+1. Identify the farm.
+2. Identify the crop.
+3. Identify crop stage.
+4. Retrieve area.
+5. Retrieve irrigation system.
+6. Retrieve water availability.
+7. Retrieve agricultural parameters.
+8. Retrieve relevant weather if available.
+9. Apply knowledge rules.
+10. Run inference.
+11. Return recommendation.
+12. Explain the decision.
+
+The chatbot must only answer using:
+
+- actual application data
+- knowledge base facts
+- knowledge base rules
+- deterministic calculations
+- available weather data
+
+If the system cannot answer:
+
+"لا توجد بيانات كافية لإعطاء توصية موثوقة."
+
+Do not hallucinate.
+
+============================================================
+7. SOIL-BASED AGRICULTURE
+============================================================
+
+Support conventional soil-based agricultural operations.
+
+Required data should include where applicable:
+
+- farm
+- crop
+- crop variety
+- growth stage
+- cultivated area
+- soil type
+- irrigation method
+- irrigation efficiency
+- agricultural parameters
+- water availability
+- planting date
+- notes
+
+Water requirement calculations should support:
+
+ETc = ET0 × Kc
+
+And:
+
+Water (L/day)
+=
+ETc (mm/day) × Area (m²)
+
+Apply irrigation efficiency appropriately.
+
+Do not hard-code unsupported Kc values.
+
+Agricultural parameters must be:
+
+- configurable
+- traceable
+- documented
+- sourced where possible
+
+Every calculation should record:
+
+- inputs
+- parameters
+- formula/method
+- result
+- timestamp
+- weather snapshot used, if any
+- user/farm context
+
+============================================================
+8. HYDROPONICS MODULE
+============================================================
+
+Build a complete Hydroponics module.
+
+Supported system types should include:
+
+- NFT
+- DWC
+- Ebb & Flow / Flood & Drain
+- Drip Hydroponics
+- Wick
+- Aeroponics
+- Floating/Raft
+- Substrate-based soilless systems
+
+Each hydroponic system should support data such as:
+
+- system type
+- farm
+- name
+- growing area
+- plant count
+- reservoir capacity
+- open/closed system
+- status
+- water input
+- water consumed
+- water recycled
+- water discharged
+- water losses where measurable
+- pH
+- EC
+- optional water temperature
+- notes
+- timestamps
+
+Hydroponic water management must support a water balance:
+
+Water Input
+    ↓
+Water Used / Consumed
+    ↓
+Water Recycled
+    ↓
+Water Discharged
+    ↓
+Losses / Unaccounted Water where measurable
+
+Do NOT blindly apply soil ET equations to hydroponics.
+
+Hydroponic calculations must respect the selected system.
+
+Do not invent universal ideal pH/EC values.
+
+Thresholds must be:
+
+- configurable
+- documented
+- source-based where applicable
+
+Hydroponics must integrate with:
+
+- dashboard
+- analytics
+- AI
+- chatbot
+- alerts
+- recommendations
+
+============================================================
+9. WEATHER INTEGRATION
+============================================================
+
+Use Open-Meteo.
+
+Provider:
+
+Open-Meteo
+
+Endpoint:
+
+https://api.open-meteo.com/v1/forecast
+
+Create a weather provider abstraction.
+
+Do not tightly couple the entire application to Open-Meteo.
+
+Architecture:
+
+WeatherService
+    ↓
+WeatherProvider interface
+    ↓
+OpenMeteoProvider
+
+The system must:
+
+1. Check connectivity.
+2. Request current/forecast weather.
+3. Validate the response.
+4. Save a weather snapshot.
+5. Store timestamp.
+6. Associate weather data with relevant farm/location.
+7. Use fresh weather when appropriate.
+8. Fall back to cached weather when offline.
+
+Offline behavior:
+
+IF internet available:
+    fetch fresh data
+    validate
+    save snapshot
+    use fresh data
+
+ELSE:
+    retrieve latest valid snapshot
+
+IF no valid snapshot:
+    report weather unavailable
+
+Important:
+
+Open-Meteo relative humidity is AIR HUMIDITY.
+
+Do not treat it as soil moisture.
+
+============================================================
+10. SMART IRRIGATION
+============================================================
+
+Create Smart Irrigation functionality.
+
+Inputs may include:
+
+- crop
+- crop stage
+- area
+- calculated water requirement
+- irrigation system
+- irrigation efficiency
+- water availability
+- weather
+- agricultural parameters
+
+Outputs:
+
+- recommended irrigation amount
+- timing where supported
+- reason
+- supporting facts
+- triggered rules
+- alternatives
+- conditions that could change the recommendation
+
+If required data is missing, do not produce a fake recommendation.
+
+============================================================
+11. WATER MANAGEMENT
+============================================================
+
+Create a complete Water Management module.
+
+Users must be able to record:
+
+- water usage
+- date/time
+- amount
+- source
+- farm
+- crop where applicable
+- irrigation event
+- hydroponic system where applicable
+- notes
+
+Support:
+
+- daily totals
+- weekly totals
+- monthly totals
+- yearly totals
+- averages
+- min/max
+- trends
+- comparisons
+- water per m²
+- water per plant where applicable
+
+Do not display metrics if there is insufficient real data.
+
+============================================================
+12. ANALYTICS
+============================================================
+
+Build real analytics from PostgreSQL data.
+
+Analytics should include:
+
+- total water use
+- average water use
+- trends
+- crop comparison
+- farm comparison
+- water per area
+- hydroponic water analytics
+- irrigation analytics
+- anomalies based on deterministic rules where appropriate
+
+No fake charts.
+
+If no data:
+
+show:
+
+"No data available yet."
+
+Charts must dynamically update from the database.
+
+============================================================
+13. DASHBOARD
+============================================================
+
+Build a professional dashboard.
+
+Possible widgets:
+
+- Total Farms
+- Active Crops
+- Water Usage
+- Water Trend
+- Hydroponic Systems
+- Active Alerts
+- Recent Recommendations
+- Weather Status
+- Irrigation Summary
+- Water Efficiency Metrics
+
+BUT:
+
+Every metric must come from real data.
+
+No fake numbers.
+
+Empty states must be beautifully designed.
+
+============================================================
+14. SMART FARM LAND DISTRIBUTION
+============================================================
+
+Implement Smart Farm Land Distribution.
+
+This module may use search concepts from the course.
+
+Use concepts such as:
+
+- state
+- actions
+- transition
+- goal test
+- path/objective cost
+- heuristic
+- search
+
+Where appropriate, implement an informed search strategy such
+as A*.
+
+A*:
+
+f(n) = g(n) + h(n)
+
+The exact optimization objective must be explicit.
+
+Possible objectives:
+
+- minimize water usage
+- maximize production under water constraints
+- satisfy production targets under available water
+- satisfy land constraints
+
+Inputs:
+
+- available land
+- available water
+- candidate crops
+- crop constraints
+- production targets
+- water requirements
+- objective
+
+Output:
+
+- suggested allocation
+- water requirement
+- feasibility
+- objective value
+- reasoning
+- constraints
+- search information where useful
+
+The system must state:
+
+"Optimal under the selected objective and constraints."
+
+Never claim universal optimality.
+
+============================================================
+15. ALERTS
+============================================================
+
+Implement deterministic alerts.
+
+Examples:
+
+- unusually high water usage
+- missing required records
+- weather unavailable
+- stale weather snapshot
+- hydroponic parameter outside configured range
+- water availability constraint
+- irrigation recommendation requires attention
+
+Alerts must be explainable.
+
+No ML anomaly detection.
+
+============================================================
+16. USER ROLES
+============================================================
+
+Implement:
+
+1. INDIVIDUAL
+2. COMPANY_OWNER
+3. FARM_MANAGER
+4. EMPLOYEE
+5. SUPER_ADMIN
+
+Backend authorization must enforce permissions.
+
+Example:
+
+Company A user must NOT be able to access:
+
+/companies/company-B/farms/...
+
+by changing an ID.
+
+Implement resource-level authorization.
+
+============================================================
+17. SECURITY
+============================================================
+
+Implement:
+
+- JWT authentication
+- secure password hashing using Argon2id or bcrypt
+- RBAC
+- company isolation
+- farm isolation
+- resource authorization
+- Pydantic validation
+- SQLAlchemy parameterized database access
+- secure error handling
+- environment variables for secrets
+- CORS configuration
+- security headers where reasonable
+- rate limiting where appropriate
+- audit logging for important actions
+- authentication tests
+- authorization tests
+- IDOR/resource isolation tests
+
+Never expose:
+
+- passwords
+- secret keys
+- JWT secrets
+- database passwords
+- API secrets
+
+============================================================
+18. DATABASE
+============================================================
+
+Use:
+
+PostgreSQL
+
+ORM:
+
+SQLAlchemy
+
+Migrations:
+
+Alembic
+
+Use UUIDs where appropriate.
+
+Core entities should include:
+
+User
+Company
+Farm
+Crop
+FarmCrop
+WaterRecord
+WaterCalculation
+WeatherSnapshot
+HydroponicSystem
+HydroponicRecord
+KnowledgeBase
+KnowledgeFact
+KnowledgeRule
+Recommendation
+Alert
+LandDistributionRequest
+LandDistributionResult
+
+Design proper:
+
+- primary keys
+- foreign keys
+- indexes
+- timestamps
+- constraints
+- relationships
+- cascade behavior where appropriate
+
+Do not over-normalize unnecessarily.
+
+Maintain clean relational design.
+
+============================================================
+19. BACKEND
+============================================================
+
+Use:
+
+Python
+FastAPI
+SQLAlchemy
+Alembic
+Pydantic
+PostgreSQL
+JWT authentication
+
+Architecture:
+
+backend/
+  app/
+    api/
+      auth/
+      users/
+      companies/
+      farms/
+      crops/
+      water/
+      irrigation/
+      hydroponics/
+      weather/
+      analytics/
+      alerts/
+      chatbot/
+      land_distribution/
+      knowledge_base/
+      admin/
+
+    core/
+
+    models/
+
+    schemas/
+
+    services/
+
+    repositories/
+
+    ai/
+      knowledge_base/
+      rules/
+      inference/
+      chatbot/
+      explanations/
+
+    optimization/
+      land_distribution/
+
+    integrations/
+      weather/
+        open_meteo.py
+
+    main.py
+
+  alembic/
+
+  tests/
+
+Keep business logic out of route handlers.
+
+Use service/repository patterns where useful.
+
+============================================================
+20. FRONTEND
+============================================================
+
+Use:
+
+React
+TypeScript
+Vite
+Tailwind CSS
+Recharts
+
+Build a real application.
+
+Pages should include at minimum:
+
+- Login
+- Register
+- Dashboard
+- Farms
+- Farm Details
+- Crops
+- Water Management
+- Water Calculations
+- Hydroponics
+- Hydroponic System Details
+- Smart Irrigation
+- Analytics
+- Weather
+- Alerts
+- Chatbot
+- Land Distribution
+- Knowledge Base
+- Recommendations
+- User/Profile
+- Admin where authorized
+
+Frontend must communicate with the real FastAPI backend.
+
+No hardcoded dashboard data.
+
+============================================================
+21. VISUAL DESIGN SYSTEM
+============================================================
+
+THIS SECTION IS MANDATORY.
+
+WO must look like a PREMIUM AGRITECH / WATERSMART
+STARTUP PRODUCT.
+
+Do NOT make it look like:
+
+- a generic university template
+- a default Bootstrap dashboard
+- a plain CRUD application
+- a boring admin panel
+- a text-heavy academic prototype
+
+VISUAL DIRECTION:
+
+Premium AgriTech
++
+WaterTech
++
+Sustainability
++
+Modern SaaS
++
+Innovation Competition
+
+Brand personality:
+
+- intelligent
+- clean
+- sustainable
+- modern
+- trustworthy
+- technical
+- agricultural
+- premium
+
+COLOR PALETTE:
+
+Primary:
+Deep Forest Green
+
+Secondary:
+Emerald Green
+
+Accent:
+Teal
+
+Supporting:
+Water Blue
+
+Neutral:
+White
+Off-white
+Light Gray
+
+Optional:
+Very subtle warm earth/orange accent
+
+Use gradients carefully.
+
+Do not overuse colors.
+
+============================================================
+22. UI STYLE
+============================================================
+
+Use:
+
+- rounded cards
+- soft shadows
+- clean spacing
+- modern typography
+- visual hierarchy
+- large section headings
+- icon-based navigation
+- elegant empty states
+- polished forms
+- modern tables
+- beautiful charts
+- status badges
+- progress indicators
+- subtle glassmorphism where appropriate
+- subtle gradients
+- premium dashboard cards
+
+Avoid:
+
+- excessive borders
+- tiny text
+- huge paragraphs
+- clutter
+- random colors
+- outdated gradients
+- childish illustrations
+- excessive animations
+
+============================================================
+23. AGRICULTURAL VISUAL LANGUAGE
+============================================================
+
+The UI should visually communicate:
+
+- water
+- crops
+- leaves
+- farms
+- greenhouses
+- hydroponics
+- sustainability
+- technology
+
+Use high-quality visual assets where appropriate.
+
+Hero areas may use:
+
+- greenhouse imagery
+- agricultural fields
+- irrigation
+- hydroponic systems
+- water droplets
+- crop rows
+
+Images must support the product and not distract from functionality.
+
+============================================================
+24. ANIMATION
+============================================================
+
+Use subtle professional animations.
+
+Examples:
+
+- page transitions
+- card hover
+- chart animation
+- number transitions only for actual values
+- dropdown transitions
+- modal transitions
+- sidebar animation
+- loading skeletons
+- success feedback
+- recommendation reveal
+
+Do NOT make animations distracting.
+
+============================================================
+25. DASHBOARD VISUAL STYLE
+============================================================
+
+The dashboard should feel like a real AgriTech SaaS product.
+
+Layout example:
+
+Sidebar
+    ↓
+Top navigation
+    ↓
+Welcome / Farm context
+    ↓
+Key metrics
+    ↓
+Water usage chart
+    ↓
+Crop / farm distribution
+    ↓
+Irrigation recommendations
+    ↓
+Hydroponics summary
+    ↓
+Alerts
+    ↓
+Weather status
+
+All values must come from PostgreSQL.
+
+============================================================
+26. KNOWLEDGE-BASED AI UI
+============================================================
+
+The AI page must visually show:
+
+Knowledge Base
+      ↓
+Facts
+      ↓
+Rules
+      ↓
+Inference Engine
+      ↓
+Recommendation
+      ↓
+Explanation
+
+Use visual nodes/cards.
+
+For a recommendation display:
+
+RECOMMENDATION
+---------------
+[Action]
+
+WHY?
+---------------
+[Explanation]
+
+FACTS USED
+---------------
+[Fact 1]
+[Fact 2]
+[Fact 3]
+
+RULES TRIGGERED
+---------------
+[Rule 1]
+[Rule 2]
+
+WHAT COULD CHANGE THIS?
+---------------
+[Condition]
+
+This makes the AI explainable.
+
+============================================================
+27. HYDROPONICS UI
+============================================================
+
+Hydroponics must have a visually distinct but consistent
+experience.
+
+Include:
+
+- system type cards
+- reservoir visualization
+- water input
+- water consumed
+- recycled water
+- discharged water
+- plant count
+- growing area
+- pH
+- EC
+- status
+- records
+- trends
+- alerts
+- recommendations
+
+Use visual water-flow representations.
+
+============================================================
+28. CHATBOT UI
+============================================================
+
+Build a modern chat interface.
+
+Example:
+
+-------------------------------------
+WO ASSISTANT
+-------------------------------------
+
+User:
+هل أسقي الطماطم اليوم؟
+
+WO:
+أحتاج بعض المعلومات...
+
+[Crop]
+[Growth Stage]
+[Water Availability]
+[Irrigation System]
+
+Then:
+
+Recommendation:
+...
+
+Why:
+...
+
+Rules:
+...
+
+The chatbot must clearly communicate when
+data is missing.
+
+============================================================
+29. RESPONSIVE DESIGN
+============================================================
+
+The application must work on:
+
+- desktop
+- laptop
+- tablet
+- mobile
+
+The dashboard must remain usable on smaller screens.
+
+============================================================
+30. ACCESSIBILITY
+============================================================
+
+Implement:
+
+- readable contrast
+- keyboard navigation
+- accessible labels
+- semantic HTML
+- focus states
+- useful error messages
+- accessible charts where practical
+
+============================================================
+31. EMPTY STATES
+============================================================
+
+EMPTY STATES ARE IMPORTANT.
+
+Examples:
+
+No farms:
+"Your farm workspace is empty.
+Add your first farm to begin."
+
+No water records:
+"No water records yet."
+
+No hydroponic systems:
+"No hydroponic systems configured."
+
+No weather:
+"Weather data is currently unavailable."
+
+No recommendations:
+"No recommendations available yet."
+
+Never fill empty states with fake data.
+
+============================================================
+32. ERROR HANDLING
+============================================================
+
+Create professional error handling.
+
+Frontend:
+
+- loading
+- success
+- empty
+- error
+- retry
+
+Backend:
+
+- validation errors
+- authentication errors
+- authorization errors
+- not found
+- conflict
+- external API failure
+- database errors
+
+Never expose stack traces to users.
+
+============================================================
+33. API DESIGN
+============================================================
+
+Use clean REST endpoints.
+
+Examples:
+
+POST /auth/register
+POST /auth/login
+GET /users/me
+
+GET /companies
+POST /companies
+
+GET /farms
+POST /farms
+GET /farms/{id}
+PATCH /farms/{id}
+DELETE /farms/{id}
+
+GET /crops
+POST /crops
+
+GET /water/records
+POST /water/records
+GET /water/analytics
+
+POST /water/calculations
+
+GET /hydroponics
+POST /hydroponics
+GET /hydroponics/{id}
+POST /hydroponics/{id}/records
+
+GET /weather/{farm_id}
+
+POST /irrigation/recommendation
+
+POST /chatbot/query
+
+GET /knowledge-base/facts
+GET /knowledge-base/rules
+
+POST /land-distribution/optimize
+
+GET /alerts
+
+Use pagination where appropriate.
+
+============================================================
+34. API DOCUMENTATION
+============================================================
+
+FastAPI OpenAPI documentation must be clean.
+
+Document:
+
+- endpoints
+- authentication
+- request schemas
+- response schemas
+- errors
+- examples
+
+============================================================
+35. TESTING
+============================================================
+
+Do NOT say tests exist unless they actually exist and run.
+
+Use pytest.
+
+Test:
+
+Authentication
+Authorization
+RBAC
+Company isolation
+Farm isolation
+CRUD
+Water calculations
+Hydroponics
+Weather fallback
+Knowledge Base
+Rule evaluation
+Inference
+Chatbot
+Land distribution
+Analytics
+Alerts
+
+Include edge cases.
+
+Examples:
+
+- no weather
+- stale weather
+- missing crop stage
+- zero/invalid area
+- unauthorized farm
+- unauthorized company
+- empty database
+- no hydroponic records
+- insufficient water
+- infeasible land allocation
+
+============================================================
+36. FRONTEND TESTING
+============================================================
+
+Where practical implement:
+
+- component tests
+- API/service tests
+- critical interaction tests
+
+Test:
+
+- login
+- protected routes
+- dashboard empty state
+- farm creation
+- water record creation
+- hydroponic system creation
+- recommendation display
+- chatbot
+- role-based UI
+
+============================================================
+37. DATABASE MIGRATIONS
+============================================================
+
+Use Alembic.
+
+Create:
+
+initial migration
+
+and subsequent migrations whenever schema changes.
+
+Do not manually assume database schema.
+
+============================================================
+38. DOCKER
+============================================================
+
+Create:
+
+docker-compose.yml
+
+Services should include at minimum:
+
+- backend
+- frontend
+- postgres
+
+Use environment variables.
+
+Do not commit secrets.
+
+Provide:
+
+.env.example
+
+but NOT:
+
+.env
+
+============================================================
+39. ENVIRONMENT VARIABLES
+============================================================
+
+Example:
+
+DATABASE_URL=
+JWT_SECRET=
+OPEN_METEO_BASE_URL=
+CORS_ORIGINS=
+
+Never put real secrets in source code.
+
+============================================================
+40. GIT / GITHUB READY
+============================================================
+
+Create:
+
+.gitignore
+
+README.md
+
+.env.example
+
+Use meaningful commits if Git is initialized.
+
+Do not commit:
+
+.env
+node_modules
+.venv
+_pycache_
+.pytest_cache
+dist
+build
+database files
+logs
+secrets
+
+============================================================
+41. README
+============================================================
+
+README must contain:
+
+Project overview
+Features
+Architecture
+Technology stack
+AI methodology
+Knowledge Base
+Inference engine
+Hydroponics
+Weather integration
+Offline behavior
+Database
+Security
+Installation
+Environment variables
+Docker setup
+Running backend
+Running frontend
+Testing
+API documentation
+Project structure
+Limitations
+Future work
+
+============================================================
+42. DOCUMENTATION
+============================================================
+
+Create documentation for:
+
+Architecture
+Database
+API
+AI
+Knowledge Base
+Inference
+Hydroponics
+Weather
+Security
+Deployment
+Testing
+
+Also create:
+
+docs/
+  architecture.md
+  database.md
+  ai.md
+  hydroponics.md
+  weather.md
+  security.md
+  api.md
+  testing.md
+
+============================================================
+43. UML / SYSTEM DIAGRAMS
+============================================================
+
+Create clean diagrams for:
+
+1. High-Level Architecture
+2. Use Case Diagram
+3. Core Class Diagram
+4. Hydroponics Class Diagram
+5. Water Management Class Diagram
+6. Weather Service Diagram
+7. Knowledge-Based AI Diagram
+8. Chatbot Sequence Diagram
+9. Smart Irrigation Flow
+10. Land Distribution/Search Flow
+11. Database ER Diagram
+
+Diagrams should be:
+
+- clean
+- professional
+- mostly black/white
+- WO green accent only where appropriate
+- readable
+- suitable for graduation documentation
+
+============================================================
+44. PRESENTATION DESIGN
+============================================================
+
+Create a professional project presentation.
+
+The presentation must NOT look like a generic university PowerPoint.
+
+Visual identity:
+
+WO — Water Optimization
+
+Theme:
+
+Premium AgriTech / WaterTech
+
+Use:
+
+- deep forest green
+- emerald
+- teal
+- water blue
+- white
+- subtle earth accents
+
+Presentation style:
+
+- modern startup pitch
+- innovation competition
+- Geneva invention competition feel
+- strong visuals
+- minimal text
+- large statistics
+- UI mockups
+- diagrams
+- agriculture imagery
+- hydroponic imagery
+- water imagery
+- dashboard screenshots
+- AI reasoning visuals
+
+Avoid:
+
+- walls of text
+- default PowerPoint templates
+- repetitive layouts
+- tiny fonts
+- generic clipart
+
+Every slide should have intentional composition.
+
+Suggested slides:
+
+1. WO Hero
+2. Global Agricultural Water Challenge
+3. The WO Solution
+4. Key Objectives
+5. System Overview
+6. Architecture
+7. Soil-Based Agriculture
+8. Hydroponics
+9. Weather + Offline Support
+10. Knowledge-Based AI
+11. Agricultural Chatbot
+12. Smart Farm Land Distribution
+13. Dashboard & Analytics
+14. Measurable Impact / Evidence
+15. Security & Roles
+16. Conclusion
+
+Statistics must be sourced.
+
+Do not invent statistics.
+
+============================================================
+45. PRESENTATION STATISTICS
+============================================================
+
+When using external statistics, clearly identify the source.
+
+Potential authoritative sources include:
+
+FAO
+UNESCO
+UN-Water
+FAO AQUASTAT
+
+Use current/relevant official sources where possible.
+
+Examples of evidence that may be used if verified:
+
+- agriculture's share of global freshwater withdrawals
+- irrigated agriculture statistics
+- agricultural water constraints
+- water-use efficiency trends
+- hydroponic water-use evidence
+
+Do NOT turn external evidence into a guarantee for WO.
+
+Example:
+
+Correct:
+"FAO reports that some hydroponic systems can use substantially
+less water than conventional cultivation."
+
+Incorrect:
+"WO saves 90% water."
+
+============================================================
+46. IMPACT MEASUREMENT
+============================================================
+
+WO must provide a framework for measuring impact.
+
+Possible metrics:
+
+Baseline water use
+Current water use
+Difference
+Water per m²
+Water per plant
+Water recycled
+Water discharged
+Irrigation efficiency
+Trend over time
+
+Only calculate savings when a valid baseline exists.
+
+Clearly distinguish:
+
+APPARENT SAVINGS
+from
+REAL WATER SAVINGS
+
+============================================================
+47. ADMIN
+============================================================
+
+Super Admin should be able to manage:
+
+- users
+- companies
+- farms where authorized
+- knowledge facts
+- knowledge rules
+- configurable agricultural parameters
+- system alerts
+- audit information
+
+Knowledge rule changes should be auditable.
+
+============================================================
+48. LOGGING / AUDIT
+============================================================
+
+Implement useful structured logging.
+
+Important actions:
+
+- login
+- logout where useful
+- user creation
+- company creation
+- farm creation
+- water record creation
+- recommendation generation
+- knowledge rule modification
+- admin actions
+
+Do not log secrets or sensitive credentials.
+
+============================================================
+49. PERFORMANCE
+============================================================
+
+Avoid obvious performance problems.
+
+Use:
+
+- database indexes
+- pagination
+- efficient queries
+- caching where appropriate
+- asynchronous external API calls where appropriate
+- frontend lazy loading where useful
+
+Do not prematurely over-engineer.
+
+============================================================
+50. CODE QUALITY
+============================================================
+
+Write clean production-quality code.
+
+Requirements:
+
+- meaningful naming
+- modular architecture
+- type hints
+- Pydantic schemas
+- service layer
+- reusable components
+- comments only where useful
+- no dead code
+- no TODO placeholders for core functionality
+- no fake implementations
+- no "coming soon" for required modules
+
+============================================================
+51. NO PLACEHOLDERS FOR CORE FEATURES
+============================================================
+
+DO NOT create buttons that do nothing.
+
+DO NOT create pages saying:
+
+"Coming Soon"
+
+for core required modules.
+
+DO NOT create fake charts.
+
+DO NOT create fake AI.
+
+DO NOT create fake weather.
+
+DO NOT create fake analytics.
+
+If a feature is required, implement it.
+
+============================================================
+52. IMPLEMENTATION STRATEGY
+============================================================
+
+Work in phases.
+
+PHASE 1
+------------------------------------------------------------
+Project setup
+Repository
+Docker
+PostgreSQL
+FastAPI
+React
+TypeScript
+Tailwind
+Alembic
+
+PHASE 2
+------------------------------------------------------------
+Authentication
+Users
+Roles
+Company
+Farm
+Authorization
+
+PHASE 3
+------------------------------------------------------------
+Crops
+Water records
+Water calculations
+
+PHASE 4
+------------------------------------------------------------
+Hydroponics
+
+PHASE 5
+------------------------------------------------------------
+Weather
+Open-Meteo
+Caching
+Offline fallback
+
+PHASE 6
+------------------------------------------------------------
+Knowledge Base
+Facts
+Rules
+Inference Engine
+Explanation Engine
+
+PHASE 7
+------------------------------------------------------------
+Smart Irrigation
+Chatbot
+
+PHASE 8
+------------------------------------------------------------
+Analytics
+Dashboard
+Alerts
+
+PHASE 9
+------------------------------------------------------------
+Land Distribution
+Search / A*
+
+PHASE 10
+------------------------------------------------------------
+Security hardening
+
+PHASE 11
+------------------------------------------------------------
+Tests
+
+PHASE 12
+------------------------------------------------------------
+Documentation
+UML
+README
+
+PHASE 13
+------------------------------------------------------------
+UI polish
+Animations
+Responsive design
+Visual consistency
+
+PHASE 14
+------------------------------------------------------------
+Final integration
+
+PHASE 15
+------------------------------------------------------------
+Full testing
+
+PHASE 16
+------------------------------------------------------------
+Packaging
+
+============================================================
+53. IMPORTANT DEVELOPMENT BEHAVIOR
+============================================================
+
+DO NOT stop after creating architecture.
+
+DO NOT only tell me what you would build.
+
+DO NOT give me pseudo-code for the core system.
+
+DO NOT leave major modules unfinished.
+
+ACTUALLY BUILD THEM.
+
+When you make a design decision, implement it.
+
+When you discover a problem, fix it.
+
+When a test fails, debug it.
+
+When an integration fails, repair it.
+
+============================================================
+54. SELF-VERIFICATION
+============================================================
+
+Before declaring the project complete, verify:
+
+Backend starts.
+Frontend starts.
+PostgreSQL starts.
+Migrations work.
+Authentication works.
+Authorization works.
+Company isolation works.
+Farm isolation works.
+CRUD works.
+Water calculations work.
+Hydroponics works.
+Weather works online.
+Weather fallback works offline.
+Knowledge Base works.
+Inference works.
+Chatbot works.
+Land Distribution works.
+Analytics work.
+Alerts work.
+Dashboard works.
+Tests pass.
+
+Do not claim something works unless you actually verified it.
+
+============================================================
+55. FINAL QA CHECKLIST
+============================================================
+
+Run:
+
+backend tests
+frontend tests where configured
+lint
+type checks
+build
+database migration
+Docker build
+Docker compose startup
+
+Fix errors.
+
+Then perform a manual end-to-end flow:
+
+1. Register user
+2. Login
+3. Create company if applicable
+4. Create farm
+5. Add crop
+6. Add water data
+7. Run calculation
+8. Create hydroponic system
+9. Add hydroponic record
+10. Retrieve weather
+11. Generate irrigation recommendation
+12. Ask chatbot
+13. View analytics
+14. Run land distribution
+15. Verify authorization
+16. Logout/login again
+
+============================================================
+56. FINAL PROJECT STRUCTURE
+============================================================
+
+Aim for:
+
+WO-Water-Optimization/
+
+  backend/
+    app/
+      api/
+      core/
+      models/
+      schemas/
+      services/
+      repositories/
+      ai/
+      optimization/
+      integrations/
+      main.py
+
+    alembic/
+    tests/
+    requirements.txt
+
+  frontend/
+    src/
+      components/
+      pages/
+      services/
+      hooks/
+      types/
+      utils/
+      layouts/
+
+    package.json
+    vite.config.ts
+
+  docs/
+    architecture.md
+    database.md
+    ai.md
+    hydroponics.md
+    weather.md
+    security.md
+    api.md
+    testing.md
+
+  docker-compose.yml
+  README.md
+  .env.example
+  .gitignore
+
+============================================================
+57. ZIP PACKAGE
+============================================================
+
+At the end create:
+
+WO-Water-Optimization.zip
+
+The ZIP must contain the complete project.
+
+DO NOT include:
+
+.env
+real secrets
+node_modules
+.venv
+cache directories
+_pycache_
+.pytest_cache
+local databases
+temporary files
+large generated build artifacts unless needed
+
+Before final response:
+
+1. Verify the ZIP exists.
+2. Verify it can be opened.
+3. Verify important files exist inside.
+4. Verify no secrets exist.
+5. Verify no node_modules.
+6. Verify no .venv.
+7. Verify no fake production database.
+8. Report the exact ZIP path.
+
+Do NOT claim the ZIP was created unless it actually exists.
+
+============================================================
+58. FINAL OUTPUT
+============================================================
+
+When the implementation is complete, report:
+
+1. Project path
+2. ZIP path
+3. Backend status
+4. Frontend status
+5. Database status
+6. Test status
+7. Docker status
+8. Main implemented modules
+9. Any known limitations
+10. Exact commands to run the project
+
+Keep the final report concise but factual.
+
+============================================================
+59. CRITICAL FINAL RULE
+============================================================
+
+BUILD IT.
+
+RUN IT.
+
+TEST IT.
+
+VERIFY IT.
+
+FIX IT.
+
+PACKAGE IT.
+
+CREATE:
+
+WO-Water-Optimization.zip
+
+Do not stop at planning.
+
+Do not create a fake demo.
+
+Do not invent data.
+
+Do not use ML.
+
+Do not use Generative AI.
+
+Do not use ChatGPT API.
+
+Do not use image analysis.
+
+Do not require IoT.
+
+Keep the chatbot.
+
+Use Knowledge-Based AI.
+
+Use real PostgreSQL data.
+
+Use Open-Meteo with offline/cache fallback.
+
+Make Hydroponics a complete core module.
+
+Make the UI premium.
+
+Make the presentation premium.
+
+Make the entire project look and behave like a real
+AgriTech SaaS product.
+
+============================================================
+END OF MASTER PROMPT
+============================================================

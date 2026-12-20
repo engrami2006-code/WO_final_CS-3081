@@ -1,0 +1,4 @@
+# Core AI code (agent, A*, CSP) uses only the Python standard library (Python 3.11+).
+# Needed only for the benchmark figures and the tests:
+matplotlib>=3.8
+pytest>=8.0

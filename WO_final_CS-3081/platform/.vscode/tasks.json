@@ -1,0 +1,64 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "setup (first run)",
+      "type": "shell",
+      "command": "./scripts/setup.sh",
+      "windows": { "command": "powershell -ExecutionPolicy Bypass -File .\\scripts\\setup.ps1" },
+      "problemMatcher": []
+    },
+    {
+      "label": "backend: dev",
+      "type": "shell",
+      "command": ".venv/bin/python -m uvicorn app.main:app --reload --port 8000",
+      "windows": { "command": ".\\.venv\\Scripts\\python.exe -m uvicorn app.main:app --reload --port 8000" },
+      "options": { "cwd": "${workspaceFolder}/backend" },
+      "isBackground": true,
+      "problemMatcher": { "pattern": { "regexp": "^x" }, "background": { "activelyMatching": true, "beginsPattern": "Will watch|Started reloader", "endsPattern": "Application startup complete" } }
+    },
+    {
+      "label": "frontend: dev",
+      "type": "shell",
+      "command": "npm run dev",
+      "options": { "cwd": "${workspaceFolder}/frontend" },
+      "isBackground": true,
+      "problemMatcher": { "pattern": { "regexp": "^x" }, "background": { "activelyMatching": true, "beginsPattern": "VITE", "endsPattern": "Local:" } }
+    },
+    {
+      "label": "dev: full stack",
+      "dependsOn": ["backend: dev", "frontend: dev"],
+      "problemMatcher": []
+    },
+    {
+      "label": "db: migrate",
+      "type": "shell",
+      "command": ".venv/bin/python -m alembic upgrade head",
+      "windows": { "command": ".\\.venv\\Scripts\\python.exe -m alembic upgrade head" },
+      "options": { "cwd": "${workspaceFolder}/backend" },
+      "problemMatcher": []
+    },
+    {
+      "label": "db: load demo data (optional)",
+      "type": "shell",
+      "command": ".venv/bin/python -m app.scripts.demo_seed",
+      "windows": { "command": ".\\.venv\\Scripts\\python.exe -m app.scripts.demo_seed" },
+      "options": { "cwd": "${workspaceFolder}/backend" },
+      "problemMatcher": []
+    },
+    {
+      "label": "test: everything",
+      "type": "shell",
+      "command": "./scripts/test.sh",
+      "windows": { "command": "powershell -ExecutionPolicy Bypass -File .\\scripts\\test.ps1" },
+      "group": { "kind": "test", "isDefault": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "docker: up",
+      "type": "shell",
+      "command": "docker compose up --build",
+      "problemMatcher": []
+    }
+  ]
+}

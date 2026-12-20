@@ -1,0 +1,394 @@
+{
+ "summary": {
+  "astar": {
+   "instances": 50,
+   "solved": 50,
+   "optimal": 50,
+   "mean_gap_pct": 0.0,
+   "mean_nodes": 6.7,
+   "median_nodes": 6.0,
+   "mean_runtime_ms": 0.54,
+   "limit_hits": 0
+  },
+  "ucs": {
+   "instances": 50,
+   "solved": 49,
+   "optimal": 49,
+   "mean_gap_pct": 0.0,
+   "mean_nodes": 10126.3,
+   "median_nodes": 173.0,
+   "mean_runtime_ms": 323.99,
+   "limit_hits": 1
+  },
+  "greedy": {
+   "instances": 50,
+   "solved": 50,
+   "optimal": 19,
+   "mean_gap_pct": 29.7,
+   "mean_nodes": 1940.8,
+   "median_nodes": 15.5,
+   "mean_runtime_ms": 81.24,
+   "limit_hits": 0
+  },
+  "bfs": {
+   "instances": 50,
+   "solved": 48,
+   "optimal": 0,
+   "mean_gap_pct": 98.92,
+   "mean_nodes": 17867.3,
+   "median_nodes": 805.0,
+   "mean_runtime_ms": 514.67,
+   "limit_hits": 2
+  }
+ },
+ "by_size": {
+  "10": {
+   "astar": {
+    "mean_nodes": 5.2,
+    "mean_ms": 0.12
+   },
+   "ucs": {
+    "mean_nodes": 57.2,
+    "mean_ms": 0.32
+   },
+   "greedy": {
+    "mean_nodes": 19.6,
+    "mean_ms": 0.24
+   },
+   "bfs": {
+    "mean_nodes": 133.8,
+    "mean_ms": 0.98
+   }
+  },
+  "20": {
+   "astar": {
+    "mean_nodes": 5.7,
+    "mean_ms": 0.19
+   },
+   "ucs": {
+    "mean_nodes": 278.1,
+    "mean_ms": 2.46
+   },
+   "greedy": {
+    "mean_nodes": 10.5,
+    "mean_ms": 0.24
+   },
+   "bfs": {
+    "mean_nodes": 1388.4,
+    "mean_ms": 9.22
+   }
+  },
+  "30": {
+   "astar": {
+    "mean_nodes": 5.7,
+    "mean_ms": 0.43
+   },
+   "ucs": {
+    "mean_nodes": 1520.7,
+    "mean_ms": 18.41
+   },
+   "greedy": {
+    "mean_nodes": 4162.1,
+    "mean_ms": 100.81
+   },
+   "bfs": {
+    "mean_nodes": 5957.5,
+    "mean_ms": 87.92
+   }
+  },
+  "40": {
+   "astar": {
+    "mean_nodes": 6.1,
+    "mean_ms": 0.65
+   },
+   "ucs": {
+    "mean_nodes": 2752.7,
+    "mean_ms": 43.0
+   },
+   "greedy": {
+    "mean_nodes": 368.9,
+    "mean_ms": 14.93
+   },
+   "bfs": {
+    "mean_nodes": 11499.7,
+    "mean_ms": 206.41
+   }
+  },
+  "60": {
+   "astar": {
+    "mean_nodes": 10.6,
+    "mean_ms": 1.29
+   },
+   "ucs": {
+    "mean_nodes": 46023,
+    "mean_ms": 1555.75
+   },
+   "greedy": {
+    "mean_nodes": 5142.7,
+    "mean_ms": 289.97
+   },
+   "bfs": {
+    "mean_nodes": 70357,
+    "mean_ms": 2268.85
+   }
+  }
+ },
+ "hard": {
+  "tight_water": {
+   "astar": {
+    "algorithm": "astar",
+    "found": true,
+    "cost": 74700.0,
+    "objective_value": 300,
+    "production": 300,
+    "water_used_l": 913000.0,
+    "allocation": [
+     2,
+     0,
+     0,
+     0,
+     0
+    ],
+    "nodes_expanded": 5,
+    "nodes_generated": 5,
+    "max_frontier": 1,
+    "runtime_ms": 0.16,
+    "limit_reached": false,
+    "optimal_guarantee": true
+   },
+   "ucs": {
+    "algorithm": "ucs",
+    "found": true,
+    "cost": 74700.0,
+    "objective_value": 300,
+    "production": 300,
+    "water_used_l": 913000.0,
+    "allocation": [
+     2,
+     0,
+     0,
+     0,
+     0
+    ],
+    "nodes_expanded": 5,
+    "nodes_generated": 5,
+    "max_frontier": 1,
+    "runtime_ms": 0.06,
+    "limit_reached": false,
+    "optimal_guarantee": true
+   },
+   "greedy": {
+    "algorithm": "greedy",
+    "found": true,
+    "cost": 74700.0,
+    "objective_value": 300,
+    "production": 300,
+    "water_used_l": 913000.0,
+    "allocation": [
+     2,
+     0,
+     0,
+     0,
+     0
+    ],
+    "nodes_expanded": 5,
+    "nodes_generated": 5,
+    "max_frontier": 1,
+    "runtime_ms": 0.06,
+    "limit_reached": false,
+    "optimal_guarantee": false
+   },
+   "bfs": {
+    "algorithm": "bfs",
+    "found": true,
+    "cost": 74700.0,
+    "objective_value": 300,
+    "production": 300,
+    "water_used_l": 913000.0,
+    "allocation": [
+     2,
+     0,
+     0,
+     0,
+     0
+    ],
+    "nodes_expanded": 5,
+    "nodes_generated": 5,
+    "max_frontier": 1,
+    "runtime_ms": 0.03,
+    "limit_reached": false,
+    "optimal_guarantee": false
+   }
+  },
+  "impossible": {
+   "reason": "Minimum allocations need 913,000 L but only 456,500 L are available.",
+   "astar": {
+    "algorithm": "astar",
+    "found": false,
+    "cost": null,
+    "objective_value": null,
+    "production": null,
+    "water_used_l": null,
+    "allocation": null,
+    "nodes_expanded": 0,
+    "nodes_generated": 1,
+    "max_frontier": 1,
+    "runtime_ms": 0.0,
+    "limit_reached": false,
+    "optimal_guarantee": true
+   },
+   "bfs": {
+    "algorithm": "bfs",
+    "found": false,
+    "cost": null,
+    "objective_value": null,
+    "production": null,
+    "water_used_l": null,
+    "allocation": null,
+    "nodes_expanded": 1,
+    "nodes_generated": 0,
+    "max_frontier": 1,
+    "runtime_ms": 0.01,
+    "limit_reached": false,
+    "optimal_guarantee": false
+   }
+  }
+ },
+ "showcase": {
+  "water_l": 17042666.666666668,
+  "results": {
+   "astar": {
+    "algorithm": "astar",
+    "found": true,
+    "cost": 18100.0,
+    "objective_value": 81900,
+    "production": 81900,
+    "water_used_l": 17035000.0,
+    "allocation": [
+     2,
+     24,
+     12,
+     0,
+     0,
+     0
+    ],
+    "nodes_expanded": 21,
+    "nodes_generated": 202,
+    "max_frontier": 182,
+    "runtime_ms": 1.15,
+    "limit_reached": false,
+    "optimal_guarantee": true
+   },
+   "ucs": {
+    "algorithm": "ucs",
+    "found": true,
+    "cost": 18100.0,
+    "objective_value": 81900,
+    "production": 81900,
+    "water_used_l": 17035000.0,
+    "allocation": [
+     2,
+     24,
+     12,
+     0,
+     0,
+     0
+    ],
+    "nodes_expanded": 13064,
+    "nodes_generated": 64334,
+    "max_frontier": 51287,
+    "runtime_ms": 243.03,
+    "limit_reached": false,
+    "optimal_guarantee": true
+   },
+   "greedy": {
+    "algorithm": "greedy",
+    "found": true,
+    "cost": 92800.0,
+    "objective_value": 7200,
+    "production": 7200,
+    "water_used_l": 16790500.0,
+    "allocation": [
+     36,
+     0,
+     1,
+     0,
+     0,
+     0
+    ],
+    "nodes_expanded": 9,
+    "nodes_generated": 46,
+    "max_frontier": 38,
+    "runtime_ms": 0.36,
+    "limit_reached": false,
+    "optimal_guarantee": false
+   },
+   "bfs": {
+    "algorithm": "bfs",
+    "found": true,
+    "cost": 99700.0,
+    "objective_value": 300,
+    "production": 300,
+    "water_used_l": 913000.0,
+    "allocation": [
+     2,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "nodes_expanded": 43782,
+    "nodes_generated": 148347,
+    "max_frontier": 34100,
+    "runtime_ms": 307.9,
+    "limit_reached": false,
+    "optimal_guarantee": false
+   }
+  },
+  "crops": [
+   [
+    "Wheat (spring)",
+    456500.0,
+    150,
+    2,
+    null
+   ],
+   [
+    "Tomato",
+    493500.0,
+    2500,
+    0,
+    null
+   ],
+   [
+    "Cucumber (fresh market)",
+    356500.0,
+    1800,
+    0,
+    null
+   ],
+   [
+    "Date palm",
+    1387000.0,
+    550,
+    0,
+    8
+   ],
+   [
+    "Alfalfa (hay, averaged cutting effects)",
+    1387000.0,
+    1100,
+    0,
+    null
+   ],
+   [
+    "Onion (dry)",
+    567500.0,
+    1600,
+    0,
+    null
+   ]
+  ]
+ }
+}

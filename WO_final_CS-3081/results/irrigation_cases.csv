@@ -1,0 +1,27 @@
+id,group,note,expected,agent,agent_ok,agent_amount_l,baseline,baseline_ok,baseline_amount_l,baseline_fabricated,agent_fabricated,agent_missing_data,agent_issues,stale_alert
+N01,normal,"plenty of water, no rain",FULL,FULL,True,6383.33,FULL,True,7666.666666666665,False,False,,,False
+N02,normal,2 mm rain is not enough (1.6 < 5.7 mm),FULL,FULL,True,4605.56,FULL,True,5444.444444444443,False,False,,,False
+N03,normal,4500 L vs ~6380 L needed (70 %),DEFICIT,DEFICIT,True,4500,DEFICIT,True,4500,False,False,,,False
+N04,normal,2000 L vs ~6380 L needed (31 % < 50 %),CRITICAL,CRITICAL,True,2000,DEFICIT,False,2000,False,False,,,False
+N05,normal,12 mm rain -> 9.6 mm effective > ETc,POSTPONE,POSTPONE,True,0.0,POSTPONE,True,0.0,False,False,,,False
+N06,normal,season ended (day 160 > 135),NONE,NONE,True,0.0,FULL,False,7666.666666666665,False,False,,,False
+N07,normal,not yet planted,NONE,NONE,True,0.0,FULL,False,7666.666666666665,False,False,,,False
+N08,normal,ET0 = 0 so ETc = 0,NONE,NONE,True,0.0,NONE,True,0.0,False,False,,,False
+N09,normal,"lettuce, mid stage",FULL,FULL,True,4000.0,FULL,True,4000.0,False,False,,,False
+N10,normal,"wheat, initial stage",FULL,FULL,True,10000.0,DEFICIT,False,12000,False,False,,,False
+N11,normal,"surface irrigation (eff 0.6): need ~9570 L, have 6000",DEFICIT,DEFICIT,True,6000,DEFICIT,True,6000,False,False,,,False
+N12,normal,"date palm, no stage table",FULL,FULL,True,16888.89,FULL,True,16888.888888888887,False,False,,,False
+N13,normal,"rain 7 mm -> 5.6 mm effective, just below ETc 5.745",FULL,FULL,True,161.11,POSTPONE,False,0.0,False,False,,,False
+N14,normal,"rain 8 mm -> 6.4 mm effective, just above ETc",POSTPONE,POSTPONE,True,0.0,POSTPONE,True,0.0,False,False,,,False
+D01,difficult,no weather at all (ET0 and rain missing),INSUFFICIENT_DATA,INSUFFICIENT_DATA,True,,FULL,False,6388.888888888889,True,False,Precipitation forecast (weather data or a manual value); Reference evapotranspiration (weather data or a manual ET0 value),,False
+D02,difficult,rain forecast missing: cannot assume it will not rain,INSUFFICIENT_DATA,INSUFFICIENT_DATA,True,,FULL,False,7666.666666666665,True,False,Precipitation forecast (weather data or a manual value),,False
+D03,difficult,available water not recorded,INSUFFICIENT_DATA,INSUFFICIENT_DATA,True,,FULL,False,7666.666666666665,True,False,Water available today (litres),,False
+D04,difficult,planting date unknown,INSUFFICIENT_DATA,INSUFFICIENT_DATA,True,,FULL,False,7666.666666666665,True,False,Planting date of the crop,,False
+D05,difficult,wrong: ET0 = -4 mm,INSUFFICIENT_DATA,INSUFFICIENT_DATA,True,,NONE,False,0.0,True,False,Reference evapotranspiration (weather data or a manual ET0 value),"ET0 = -4.0 mm/day is outside (0.0, 15.0); treated as missing",False
+D06,difficult,wrong: ET0 = 85 (typo for 8.5),INSUFFICIENT_DATA,INSUFFICIENT_DATA,True,,DEFICIT,False,20000,True,False,Reference evapotranspiration (weather data or a manual ET0 value),"ET0 = 85.0 mm/day is outside (0.0, 15.0); treated as missing",False
+D07,difficult,wrong: rain = 900 mm (typo),INSUFFICIENT_DATA,INSUFFICIENT_DATA,True,,POSTPONE,False,0.0,True,False,Precipitation forecast (weather data or a manual value),"precipitation = 900.0 mm is outside (0.0, 300.0); treated as missing",False
+D08,difficult,wrong: available water = -500 L,INSUFFICIENT_DATA,INSUFFICIENT_DATA,True,,DEFICIT,False,-500,True,False,Water available today (litres),available water = -500 L is negative; treated as missing,False
+D09,difficult,"weather snapshot 30 h old: decide, but raise the stale alert",FULL,FULL,True,6383.33,FULL,True,7666.666666666665,False,False,,,True
+D10,difficult,everything missing,INSUFFICIENT_DATA,INSUFFICIENT_DATA,True,,FULL,False,6388.888888888889,True,False,Planting date of the crop; Precipitation forecast (weather data or a manual value); Reference evapotranspiration (weather data or a manual ET0 value); Water available today (litres),,False
+D11,difficult,"rain missing but ET0 = 0: no demand, so the answer is still known",NONE,NONE,True,0.0,NONE,True,0.0,False,False,,,False
+D12,difficult,water and weather missing but season ended: answer is still known,NONE,NONE,True,0.0,FULL,False,6388.888888888889,False,False,,,False

@@ -1,0 +1,28 @@
+
+digraph G {
+  rankdir=TB; newrank=true; nodesep=0.35; ranksep=0.35; fontname="Helvetica"; bgcolor="white";
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11, margin="0.12,0.07", color="#555555"];
+  edge [fontname="Helvetica", fontsize=9, color="#555555", arrowsize=0.7];
+
+  subgraph cluster_env { label="Environment (one farm, one day)"; fontsize=11; style="dashed"; color="#999999";
+    farm [label="Farm records\ncrop, area, planting date,\nefficiency, water available", fillcolor="#EAF2FB"];
+    wx   [label="Weather\nET0, rain (may be\nmissing / stale / wrong)", fillcolor="#EAF2FB"];
+  }
+  san  [label="Sanity layer\nimplausible value\n= missing", fillcolor="#FFF3DC"];
+  per  [label="Perception\nnumbers -> percepts\n(true / false / UNKNOWN)", fillcolor="#FFF3DC"];
+
+  subgraph cluster_agent { label="Knowledge-based agent (TELL / ASK)"; fontsize=11; color="#0B6E4F"; style="rounded";
+    kb  [label="Knowledge base\n39 Horn rules, 8 axioms,\n16 FAO-56 parameters", fillcolor="#E3F3EC"];
+    fc  [label="Forward chaining\n+ conflict resolution\n(priority, specificity)", fillcolor="#E3F3EC"];
+    bc  [label="Backward chaining\n(goal: irrigate today?)\nunknown leaves = missing data", fillcolor="#E3F3EC"];
+  }
+  exp  [label="Explanation engine\nfacts, rules, why not\nthe alternatives", fillcolor="#FFF3DC"];
+  act  [label="Action\nFULL | DEFICIT | CRITICAL\nPOSTPONE | NONE\nor ASK FOR DATA", fillcolor="#D6EBDD", penwidth=2];
+  land [label="Land distribution\nA* (admissible h from\nrelaxed fractional problem)", fillcolor="#EEE6FA"];
+  csp  [label="Irrigation schedule\nCSP: AC-3, MRV, LCV,\nforward checking", fillcolor="#EEE6FA"];
+
+  {rank=same; farm; wx; land} {rank=same; san; per} {rank=same; fc; bc} {rank=same; exp; act; csp}
+  farm -> san; wx -> san; san -> per [label="clean inputs"]; per -> kb [label="TELL"];
+  kb -> fc; kb -> bc; fc -> exp [label="ASK (events)"]; bc -> exp [label="ASK (questions)"];
+  exp -> act; act -> csp [label="litres per block"]; farm -> land [style=dashed];
+}
